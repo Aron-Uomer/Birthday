@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #ff9a9e 0%, #fad0c4 100%);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 60px;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    margin-bottom: 50px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fff;
+    color: #ff6f91;
+    transition: transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #message {
+    margin-top: 30px;
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.998);
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    opacity: 0.7;
+    top: 0;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+    }
+  }
+
+  .fadeText {
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  .fadeText.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday!</h1>
+<button id="openBtn">Open</button>
+<div id="message"></div>
+<audio id="bgmusic" src="JVKE - her.mp3" loop></audio>
+
+<script>
+const btn = document.getElementById('openBtn');
+const msgDiv = document.getElementById('message');
+const music = document.getElementById('bgmusic');
+
+const reasons = [
+  "You always make me laugh.",
+  "You are incredibly kind.",
+  "You are my Sunshine on a cloudy day.",
+  "You inspire me every day.",
+  "You are beautiful inside and out.",
+  "You make every day brighter.",
+  "You are my whole world.",
+  "You are my safe place.",
+  "You made my life better.",
+  "Your smile is contagious.",
+  "You support me in everything.",
+  "You are my best friend.",
+  "You choose me.",
+  "And that means the world to me.",
+  "You are my world.",
+  "Thank you for loving me Coco.",
+  "Anchi ke hulum teleyalesh mamaye.",
+  "Yawekush ken yetebareke new ema.",
+  "Afekreshalew yene enat",
+  "Ewedeshalew",
+  "Agebashalew",
+  "I love you more than words can say.",
+  "Happy Birthday to the most amazing person I know!",
+  "Happy Birthday to my Sunshine ❤️."
+  
+];
+
+btn.addEventListener('click', () => {
+  music.play();
+  launchConfetti();
+  showReasons();
+});
+
+function launchConfetti() {
+  for(let i = 0; i < 100; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 60%)`;
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.animationDuration = (2 + Math.random()*2) + 's';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }
+}
+
+function showReasons() {
+  let index = 0;
+  msgDiv.innerHTML = '';
+  const reasonText = document.createElement('div');
+  reasonText.classList.add('fadeText');
+  msgDiv.appendChild(reasonText);
+
+  function showNext() {
+    reasonText.classList.remove('show');
+    setTimeout(() => {
+      if(index < reasons.length - 1) {
+        reasonText.textContent = reasons[index];
+        reasonText.classList.add('show');
+        index++;
+        setTimeout(showNext, 3000);
+      } else {
+        // show last message permanently
+        reasonText.textContent = reasons[index];
+        reasonText.classList.add('show');
+      }
+    }, 1000);
+  }
+
+  showNext();
+}
+</script>
+
+</body>
+</html>
